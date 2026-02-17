@@ -1,4 +1,4 @@
-# openclaw_connect
+# OpenClaw Connect
 
 SSE request:
 
@@ -14,7 +14,7 @@ curl -N http://127.0.0.1:18789/v1/chat/completions \
   }'
 ```
 
-response:
+Response:
 
 ```
 data: {"id":"chatcmpl_8c8396e1-61eb-4092-b5c4-898201c71b7c","object":"chat.completion.chunk","created":1771297770,"model":"openclaw","choices":[{"index":0,"delta":{"role":"assistant"}}]}
