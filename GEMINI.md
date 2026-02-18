@@ -1,46 +1,38 @@
 # OpenClaw Connect - Project Context
 
-This project is a Flutter application designed to interact with the **OpenClaw** AI service, which provides an OpenAI-compatible chat completion API.
-
 ## Project Overview
+`openclaw_connect` is a Flutter application that provides a chat interface for the **OpenClaw** API. It allows users to interact with an AI agent using a streaming chat interface.
 
-*   **Purpose:** A chat client for the OpenClaw AI agent.
-*   **Technologies:** 
-    *   **Flutter/Dart:** Core framework.
-    *   **http:** For making network requests.
-    *   **markdown_widget:** To render AI-generated markdown content.
-*   **Architecture:**
-    *   `lib/models/`: Data models for API responses (e.g., `ChatResponse`).
-    *   `lib/services/`: API interaction logic (e.g., `OpenclawService`).
-    *   `lib/screens/`: UI components (e.g., `ChatScreen`).
-    *   `lib/config.dart`: Centralized configuration for API endpoints and tokens.
+### Main Technologies
+- **Flutter & Dart**: Cross-platform UI framework.
+- **HTTP (SSE)**: Uses the `http` package to consume Server-Sent Events (SSE) for real-time response streaming.
+- **Markdown**: Employs `markdown_widget` to render assistant responses with rich text formatting.
+- **Material 3**: Follows modern Material Design principles.
 
-## Current Development State
-
-*   **Entry Point:** `lib/main.dart` currently contains the default Flutter counter application. It needs to be updated to point to `ChatScreen`.
-*   **Chat Interface:** `lib/screens/chat.dart` is currently a skeleton and requires implementation of the message list and input handling.
-*   **Service Layer:** `lib/services/openclaw_service.dart` implements a basic POST request. However, the OpenClaw API supports streaming via Server-Sent Events (SSE), which is not yet fully handled in the service.
-
-## Configuration
-
-The application connects to the OpenClaw API using the following parameters defined in `lib/config.dart`:
-*   **Endpoint:** `http://10.0.2.2:18789/v1/chat/completions` (Note: `10.0.2.2` is used for accessing localhost from an Android emulator).
-*   **Auth Token:** Managed in `lib/config.dart`.
+## Architecture
+- **`lib/main.dart`**: Application entry point and theme configuration.
+- **`lib/config.dart`**: Contains API connection settings:
+  - `openClawEndpoint`: The URL of the OpenClaw completion service (defaults to `http://10.0.2.2:18789/v1/chat/completions` for Android emulator access).
+  - `openClawAuthToken`: Authentication token for the API.
+- **`lib/services/openclaw_service.dart`**: Logic for communicating with the OpenClaw API, including stream handling and JSON parsing.
+- **`lib/models/chat_model.dart`**: Data structures representing the OpenClaw API responses (choices, deltas, etc.).
+- **`lib/screens/chat.dart`**: The primary UI, handling message history, user input, and displaying chat bubbles.
 
 ## Building and Running
+To build and run the project, use the standard Flutter commands:
 
-### Prerequisites
-*   Flutter SDK (^3.11.0)
-*   An active OpenClaw backend running at the configured endpoint.
-
-### Commands
-*   **Run App:** `flutter run`
-*   **Build:** `flutter build <platform>`
-*   **Test:** `flutter test`
-*   **Analyze:** `flutter analyze`
+- **Install Dependencies**: `flutter pub get`
+- **Run the App**: `flutter run`
+- **Run Tests**: `flutter test`
+- **Static Analysis**: `flutter analyze`
 
 ## Development Conventions
+- **Code Style**: Follows `package:flutter_lints` recommendations.
+- **Separation of Concerns**: Business logic is kept in `services/`, while UI logic resides in `screens/`.
+- **API History**: The chat screen maintains local history and sends it with each request to the server to maintain context.
+- **Async Handling**: Heavily utilizes Dart `Stream`s for processing incoming data chunks from the server.
 
-*   **Linting:** Follows `package:flutter_lints/flutter.yaml`.
-*   **API Interaction:** Uses the `http` package. Future improvements should consider a dedicated SSE client or `dart:io` `HttpClient` for better streaming support.
-*   **State Management:** Currently uses standard `StatefulWidget` logic. As complexity grows, consider a more robust state management solution if required.
+## Key Files
+- `lib/config.dart`: **IMPORTANT** - Update the endpoint and token here for different environments.
+- `lib/services/openclaw_service.dart`: Core networking logic.
+- `lib/screens/chat.dart`: Main UI implementation.
